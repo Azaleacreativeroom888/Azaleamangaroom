@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>探偵 - Azalea72の創作部屋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9922a;
+    --gold-light: #e8c060;
+    --ink-bg: #1a0e08;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Serif JP', 'メイリオ', serif;
+    background-color: var(--ink-bg);
+    color: #e8d5a3;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(42,24,14,0.8) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, rgba(45,26,74,0.4) 0%, transparent 60%),
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(201,146,42,0.03) 40px, rgba(201,146,42,0.03) 41px);
+    background-color: var(--ink-bg);
+  }
+
+  /* ナビ */
+  .navbar {
+    background: linear-gradient(135deg, #0f2018 0%, #1a3020 50%, #0f1a28 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(201,146,42,0.3);
+  }
+
+  .navbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    position: relative;
+  }
+
+  .navbar h1 a {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--gold-light);
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(201,146,42,0.6);
+  }
+
+  .nav-links { display: flex; gap: 4px; }
+
+  .nav-links a {
+    color: #c8b88a;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+    position: relative;
+  }
+
+  .nav-links a::before {
+    content: '✦';
+    position: absolute;
+    left: 4px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 7px;
+    opacity: 0;
+    color: var(--gold);
+    transition: opacity 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: var(--gold-light);
+    border-color: rgba(201,146,42,0.4);
+    background: rgba(201,146,42,0.08);
+    padding-left: 18px;
+  }
+
+  .nav-links a:hover::before { opacity: 1; }
+
+  .menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--gold-light);
+    background: none;
+    border: none;
+  }
+
+  /* ページヘッダー */
+  .page-header {
+    text-align: center;
+    padding: 52px 24px 36px;
+  }
+
+  .page-header::before {
+    content: '';
+    display: block;
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 28px;
+  }
+
+  .page-header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    color: var(--gold-light);
+    letter-spacing: 6px;
+    text-shadow: 0 0 16px rgba(201,146,42,0.4);
+    margin-bottom: 10px;
+  }
+
+  .page-header .subtitle {
+    font-size: 12px;
+    color: #7a6040;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .page-header .meta {
+    font-size: 12px;
+    color: #7a6040;
+    letter-spacing: 1px;
+  }
+
+  /* 本文エリア */
+  .story-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* 本文カード：明るめの背景で読みやすく */
+  .story-card {
+    background: rgba(240, 225, 195, 0.93);
+    border: 1px solid rgba(201,146,42,0.4);
+    border-radius: 6px;
+    padding: 40px 44px;
+    position: relative;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.5);
+  }
+
+  .story-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border-radius: 6px 6px 0 0;
+  }
+
+  /* 本文テキスト */
+  .story-text {
+    font-size: 15px;
+    color: #2a1a0e;
+    line-height: 2.2;
+    letter-spacing: 0.3px;
+  }
+
+  .story-text p {
+    margin-bottom: 1.4em;
+    text-indent: 1em;
+  }
+
+  .story-text p:last-child { margin-bottom: 0; }
+
+  /* 心の声（括弧書き）は少し色を変える */
+  .monologue {
+    color: #5a3a1a;
+    font-style: italic;
+  }
+
+  /* 区切り */
+  .story-end {
+    text-align: center;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(201,146,42,0.3);
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: #7a5030;
+    letter-spacing: 4px;
+  }
+
+  /* 戻るリンク */
+  .back-area {
+    text-align: center;
+    margin-top: 32px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: #7a6040;
+    font-size: 13px;
+    padding: 8px 16px;
+    border: 1px solid rgba(201,146,42,0.2);
+    border-radius: 3px;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+
+  .back-link:hover {
+    color: var(--gold-light);
+    border-color: rgba(201,146,42,0.5);
+    background: rgba(201,146,42,0.06);
+  }
+
+  /* フッター */
+  footer.footer-notice {
+    background: rgba(26,48,32,0.4);
+    border-top: 1px solid rgba(201,146,42,0.2);
+    padding: 24px;
+    text-align: center;
+  }
+
+  footer.footer-notice p {
+    font-size: 11px;
+    color: #6a5840;
+    line-height: 1.9;
+    max-width: 800px;
+    margin: 0 auto 8px;
+  }
+
+  @media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 56px; right: 0;
+      width: 200px;
+      background: #0f2018;
+      border: 1px solid rgba(201,146,42,0.3);
+      border-radius: 0 0 8px 8px;
+      padding: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    .nav-links.active { display: flex; }
+    .story-wrap { padding: 0 16px 60px; }
+    .story-card { padding: 28px 22px; }
+    .story-text { font-size: 14px; line-height: 2.1; }
+  }
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <h1><a href="index.html">✦ Azalea72の創作部屋 ✦</a></h1>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="メニューを開く">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="news.html">最新情報</a>
+      <a href="manga.html">漫画</a>
+      <a href="blog.html">ブログ</a>
+      <a href="about.html">自己紹介</a>
+      <a href="contact.html">リンク</a>
+      <a href="https://azaleacreativeroom888.github.io/fan-english/">English</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-header">
+  <h1>禁酒時代</h1>
+  <p class="subtitle">— Short Story —</p>
+  <p class="meta">サスペンス &nbsp;｜&nbsp; 約1540文字 &nbsp;｜&nbsp; Azalea72</p>
+</header>
+
+<div class="story-wrap">
+  <div class="story-card">
+    <div class="story-text">
+
+<p>一九二〇年代、アメリカ。禁酒法の時代。</p>
+
+<p>果物屋の地下には、店先からは決して見えない小さな醸造所があった。薄暗い空間に樽と瓶が並び、サムとアリーの兄妹は黙々とワインを仕込んでいる。奥の部屋には、布団に伏せる母の姿がかすかに見えた。</p>
+
+<p>「今日で終わらせる」</p>
+
+<p>サムが低く言うと、アリーは短く頷いた。</p>
+
+<p>その夜、二人は着飾って、ある屋敷のパーティーに潜り込んだ。シャンデリアの光が降り注ぐ広間で、サムは主催者である成金の男に話しかけ、巧みに気を引く。その背後でアリーの指先が、客の懐から財布をそっと抜き取った。</p>
+
+<p>会場の端で、二人は警察官の肩にぶつかる。
+
+<p>「あ、ごめんなさい」とアリーは警官に言う。</p>
+
+<p>「あれ？ あの二人、果物屋の子供っすよ」と若い警官は言った。</p>
+
+<p>一瞬、アリーの背筋が凍る。だが警察官たちはそれ以上気に留めず、広間の喧騒に目をやった。</p>
+
+<p>「このパーティー、すごいっすね」</p>
+
+<p>「ふん、とんでもねぇ輩のどんちゃん騒ぎだ」とベテランの警官は言った。</p>
+
+<p>「あ、あれ？　俺の財布どこにいったんだ？」と若い警官はポケットを覗く。</p>
+
+<p>「お前、キツネに化かされたな」</p>
+
+<p>吐き捨てるような声を背に、二人は人目のない場所へ抜け出した。サムとアリーは盗んだ財布をいくつも見せ合い、顔を見合わせて小さく笑う。</p>
+
+<p>「結構取れたね」</p>
+
+<p>「上出来だ」</p>
+
+<p>その笑いは、長くは続かなかった。広間の中心で、屋敷の主人が取り巻きを前に上機嫌で語っているのが聞こえたのだ。</p>
+
+<p>「あの果物屋、親父が首を吊ったらしいが……おかげであの土地はもう俺のものだ」と屋敷の主人が言う。</p>
+
+<p>取り巻きが下品に笑う。主人は懐から車の鍵を取り出し、見せびらかすように揺らした。</p>
+
+<p>「大事なものは、あの車の中さ。誰にも触らせやしない」</p>
+
+<p>アリーの拳が震えた。一歩踏み出しかけた妹の腕を、サムが黙って掴む。</p>
+
+<p>「……怒るな。もう少し我慢しろ」</p>
+
+<p>押し殺した声だった。</p>
+
+<p>人気のない場所まで来ると、アリーの肩が小さく震えはじめた。</p>
+
+<p>「……早く見つけないと。お母さんが……」</p>
+
+<p>サムはしばらく黙っていた。それから、静かに口を開く。</p>
+
+<p>「……親父の時みたいに、後悔したくはない」</p>
+
+<p>アリーがはっとして顔を上げる。涙を拭い、まっすぐ兄を見た。</p>
+
+<p>「……取り返そう。あの家の権利書」</p>
+
+<p>「見つけて、燃やす。それで終わりだ」</p>
+
+<p>二人は頷き合い、額を寄せて作戦を練る。</p>
+
+<p>「鍵は奴が持ってる。近づいて、すり取るしかない」</p>
+
+<p>「お兄ちゃんが気を引いて、私がすり取る。いつも通りでしょ」</p>
+
+<p>アリーは華やかな笑顔を作って主人に近づいた。談笑の合間、指先が滑るように動き、車の鍵が彼女の手に移る。すれ違いざま、鍵はサムの掌に渡った。</p>
+
+<p>「……よし。あとは俺に任せろ」</p>
+
+<p>サムが駐車場へ駆けていく間、アリーは屋敷の主人の隣に残った。</p>
+
+<p>「とてもいいスーツですね」と言ってアリーが主人の胸元に手を置きながら言う。主人はニヤッと笑う。</p>
+
+<p>「ちょうど暇だったところだ」と主人はアリーの腰に手を置く。</p>
+
+<p>――もう少し。サムが戻るまで、なんとか。</p>
+
+<p>アリーは酒を勧め、話を引き延ばし、笑ってみせる。だが主人は次第に苛立ち、アリーの手を強く掴んだ。</p>
+
+<p>「そろそろ、静かな場所で話そうか」と主人はアリーに言う。</p>
+
+<p>引かれる腕に逆らって、ゆっくり歩く。</p>
+
+<p>――まだ？ サム……これ以上はヤバいかも。</p>
+
+<p>その頃サムは、屋敷の外に停められた車の鍵を開けていた。</p>
+  
+<p>――よし、これだ。</p>
+
+<p>中を探ると、権利書がある。広間のほうを振り返れば、アリーが連れて行かれそうになっているのが遠くに見えた。奥歯を噛み、彼は権利書に火をつけようとする。</p>
+
+<p>そこへ、懐中電灯の光が差した。</p>
+
+<p>「おい、こんなところで何してるんだ？」</p>
+
+<p>若い警察官だった。サムの手元で、紙が燃えはじめている。警察官は炎にちらりと目をやり、それからサムの顔を見て、小さく息をついた。</p>
+
+<p>若い警官はじっとサムを見ると目をそらす。</p>
+
+<p>「……まあ、若いのに大変だな。気をつけて帰るんだぞ」</p>
+
+<p>そう言って、サムは背を向けて立ち去っていく。</p>
+
+<p>サムが落とした火は、思いのほか早く燃え広がった。屋敷の中に、使用人が駆け込む。</p>
+
+<p>「ボス! 大変です! ボヤ騒ぎです!」</p>
+
+<p>男の顔色が変わった。アリーの手を掴んでいた力が緩む。その一瞬を、アリーは逃さなかった。振りほどき、人波をすり抜けて走り出す。</p>
+
+<p>「アリー!」</p>
+
+<p>駆けつけたサムが、妹の手を取った。</p>
+
+<p>燃え上がる車を背に、二人は夜道を走った。やがて足を緩め、息を整え、顔を見合わせる。どちらからともなく、笑いがこぼれた。</p>
+
+      <div class="story-end">✦ 了 ✦</div>
+    </div>
+  </div>
+
+  <div class="back-area">
+    <a class="back-link" href="book.html">← 小説一覧に戻る</a>
+  </div>
+</div>
+
+<footer class="footer-notice">
+  <p>当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース（トレパク）、無断転載・転載、二次利用を禁止します。スクリーンショットの転載・無断引用はご遠慮ください。</p>
+  <p>Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>
